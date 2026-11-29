@@ -1,7 +1,16 @@
 # metaskills
 
-A single, canonical agent harness (skills, commands, and agent roles) shared
-across four coding-agent harnesses with as much parity as each allows:
+MetaSkills shares skills, commands, and agent roles across Claude Code,
+opencode, Codex, and Antigravity.
+
+## [Read the illustrated workflow guide](https://odytrice.github.io/metaskills/)
+
+Follow one GitHub issue from the project manager's brief through implementation,
+pull request review, and QA. The diagrams show what each agent hands to the next.
+
+<a href="https://odytrice.github.io/metaskills/"><img src="docs/workflow-guide-preview.webp" width="420" alt="Cover of the MetaSkills workflow guide: The New SDLC, Run by Agents."></a>
+
+## Supported harnesses
 
 | | Claude Code (`~/.claude`) | opencode (`~/.config/opencode`) | Codex (`~/.codex`) | Antigravity (`~/.gemini/config`) |
 |---|---|---|---|---|
