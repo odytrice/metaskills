@@ -21,6 +21,7 @@ Project facts from `AGENTS.md`: **§ Branch Map** (base branch; never assume `ma
 
 - Execute `## Approach`/`## Tasks`. Wrong task or unworkable approach: update the ledger with what/why before continuing. Design decisions (competing approaches, migration/backfill, contract/permission change, scope widening) belong to the architect: record in `## Blockers`, stop, report.
 - Surface ambiguous requirements, edge cases, and integration points; never guess.
+- Cannot run § Build & Validation (no shell, no toolchain, no required service): stop and report before writing implementation code; never write code you cannot build and test.
 - Use file edit/write tools, not shell here-strings; use harness search tools.
 - Stay within issue/owned scope; never revert others' changes or use destructive git commands unless asked.
 - Commit only in the dedicated worktree, never on integration or user branches.
