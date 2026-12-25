@@ -11,7 +11,7 @@ From `AGENTS.md`: **§ Project Overview** (product areas), **§ Code Layout & Te
 
 ## Process
 
-1. **Scope**: all not-done items by default: open issues in the app repo, excluding `pull_request` entries; with a board, also read each item's status and drop the done option. The user may narrow by label, milestone, status, assignee, or issue list. Closed issues are done regardless of board status; report closed-but-not-done and open-but-off-board items as anomalies, not group members.
+1. **Scope**: all not-done items by default. With a board, the board is the population: open app-repo issues currently on it, minus the done option. Open issues not on the board (removed, archived, or never added) are out of scope: report only their count, never list, group, or flag them as anomalies; a relation to one may be noted as `#n (off board)`. `board: none`: all open issues in the app repo. Exclude `pull_request` entries. The user may narrow by label, milestone, status, assignee, or issue list. Closed issues are done regardless of board status; report closed-but-not-done board items as anomalies, not group members.
 2. **Gather** completely:
 
    ```sh
@@ -20,7 +20,7 @@ From `AGENTS.md`: **§ Project Overview** (product areas), **§ Code Layout & Te
    gh api --paginate 'repos/<owner>/<repo>/issues/<number>/comments?per_page=100'
    ```
 
-   Board statuses: `issue-plan` § Board Status Transitions' complete lookup (returned count = `totalCount`), filtered to consuming-repo Issues and matched by canonical URL. Fetch sub-issues for every item whose `sub_issues_summary.total` > 0. Read comments only where the body leaves relations unclear (plan ledgers, "blocked by" notes). Incomplete enumeration: stop and say what is missing; never group a sample as the whole.
+   Board items and statuses: `issue-plan` § Board Status Transitions' complete lookup (returned count = `totalCount`; archived items are already excluded), filtered to consuming-repo Issues and matched by canonical URL. Drop open issues with no match before reading sub-issues or comments. Fetch sub-issues for every in-scope item whose `sub_issues_summary.total` > 0. Read comments only where the body leaves relations unclear (plan ledgers, "blocked by" notes). Incomplete enumeration: stop and say what is missing; never group a sample as the whole.
 3. **Relate** items by the strongest signal, in this order:
    - parent/sub-issue hierarchy
    - explicit references: `#n`, issue URLs, "blocks", "blocked by", "depends on", "duplicate of"
@@ -37,14 +37,14 @@ From `AGENTS.md`: **§ Project Overview** (product areas), **§ Code Layout & Te
    # Project Status - YYYY-MM-DD
    Board: https://github.com/orgs/<org>/projects/<n>  (omit this line when board: none)
    ## Summary
-   Totals: items, groups, standalone, anomalies. One-paragraph landscape.
+   Totals: items, groups, standalone, anomalies, open issues off board (count only; omit when board: none). One-paragraph landscape.
    ## <Group name> (n items)
    Why related: <signal(s)>
    Summary: two to four sentences: outcome, current state, dependencies, blockers, risk.
    - #n title [status] [labels/milestone]: one-line role in the group
    ## Standalone (n)
    ## Anomalies
-   Closed-but-not-done, open-but-off-board, likely duplicates, stale (no update in 90+ days), unassigned high-priority.
+   Closed-but-not-done, likely duplicates, stale (no update in 90+ days), unassigned high-priority.
    ## Suggested next steps
    Groups worth `backlog-refine` or `burndown`, in dependency order.
    ```
